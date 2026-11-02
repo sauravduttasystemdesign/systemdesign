@@ -1,16 +1,21 @@
 package com.paymentprocessor;
 
+import java.util.Map;
+
 public final class PaymentProcessorDemo {
     private PaymentProcessorDemo() {}
 
     public static void main(String[] args) {
-        PaymentProcessor upiProcessor = new PaymentProcessor(new UpiPayment());
-        upiProcessor.processPayment(499.00);
+        Map<String, PaymentStrategy> strategies = Map.of(
+                "UPI", new UpiPayment(),
+                "CREDIT_CARD", new CreditCardPayment(),
+                "NET_BANKING", new NetbankingPayment());
 
-        PaymentProcessor cardProcessor = new PaymentProcessor(new CreditCardPayment());
-        cardProcessor.processPayment(1299.50);
+        PaymentFactory paymentFactory = new PaymentFactory(strategies);
+        PaymentProcessor paymentProcessor = new PaymentProcessor(paymentFactory);
 
-        PaymentProcessor netbankingProcessor = new PaymentProcessor(new NetbankingPayment());
-        netbankingProcessor.processPayment(2500.00);
+        paymentProcessor.processPayment("UPI", 499.00);
+        paymentProcessor.processPayment("CREDIT_CARD", 1299.50);
+        paymentProcessor.processPayment("NET_BANKING", 2500.00);
     }
 }
