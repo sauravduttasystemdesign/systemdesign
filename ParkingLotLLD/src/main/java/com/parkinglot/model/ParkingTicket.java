@@ -13,6 +13,7 @@ import lombok.Setter;
 @AllArgsConstructor
 public class ParkingTicket {
     private Long id;
+    private Long vehicleId;
     private ParkingSpot parkingSpot;
     private LocalDateTime timeCheckedIn;
 }
