@@ -38,4 +38,4 @@ Search ->	Search Users, Search Posts
 
 ## Use Case Diagram
 
-![alt text](image.png)
+![alt text](image-1.png)
