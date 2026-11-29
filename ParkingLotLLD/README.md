@@ -15,9 +15,11 @@ src/main/java/com/parkinglot/
 └── exception/  # domain-specific errors, such as no spot available
 ```
 
-`ParkingManagementServiceImpl` coordinates ticket creation, spot assignment, fee calculation, payment, and spot release. `ParkingSpotServiceImpl` tracks occupancy and selects a spot through the supplied `ParkingStrategy`.
+`ParkingManagementServiceImpl` coordinates ticket creation, spot assignment, fee calculation, payment, and spot release. `PaymentServiceImpl` processes the calculated payment. `ParkingSpotServiceImpl` tracks occupancy and selects a spot through the supplied `ParkingStrategy`.
 
 The display board follows the Observer Pattern: register a `DisplayService` with `ParkingSpotService`; when a spot becomes occupied or is released, the spot service notifies observers with updated counts. `DisplayServiceImpl` updates and prints the board.
+
+Payments use the Strategy Pattern. `PaymentServiceImpl` selects a `PaymentMethod` by `PaymentType`; `UpiPayment` and `CashPayment` implement the payment behavior. The chosen type is supplied when a vehicle exits.
 
 ## Main responsibilities
 

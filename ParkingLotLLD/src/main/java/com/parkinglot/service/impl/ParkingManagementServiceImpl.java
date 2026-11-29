@@ -1,10 +1,12 @@
 package com.parkinglot.service.impl;
 
+import java.time.Duration;
 import java.time.LocalDateTime;
 import java.util.Objects;
 import java.util.concurrent.atomic.AtomicLong;
 
 import com.parkinglot.enums.ParkingSpotEnum;
+import com.parkinglot.enums.PaymentType;
 import com.parkinglot.model.ParkingSpot;
 import com.parkinglot.model.ParkingTicket;
 import com.parkinglot.service.ParkingManagementService;
@@ -42,12 +44,25 @@ public final class ParkingManagementServiceImpl implements ParkingManagementServ
     }
 
     @Override
-    public void unparkVehicle(ParkingTicket parkingTicket) {
+    public void unparkVehicle(ParkingTicket parkingTicket, PaymentType paymentType) {
         Objects.requireNonNull(parkingTicket, "parkingTicket must not be null");
-        double amount = paymentService.calculateParkingFee(parkingTicket);
-        if (!paymentService.processPayment(parkingTicket, amount)) {
+        double amount = calculateParkingFee(parkingTicket);
+        if (!paymentService.processPayment(parkingTicket, amount, paymentType)) {
             throw new IllegalStateException("Payment failed; parking spot remains occupied");
         }
         parkingSpotService.releaseSpot(parkingTicket.getParkingSpot());
+    }
+
+    private double calculateParkingFee(ParkingTicket parkingTicket) {
+        ParkingSpot spot = Objects.requireNonNull(
+                parkingTicket.getParkingSpot(), "ticket must have a parking spot");
+        LocalDateTime checkedIn = Objects.requireNonNull(
+                parkingTicket.getTimeCheckedIn(), "ticket must have a check-in time");
+        long minutes = Duration.between(checkedIn, LocalDateTime.now()).toMinutes();
+        if (minutes < 0) {
+            throw new IllegalArgumentException("Ticket check-in time cannot be in the future");
+        }
+        long billedHours = Math.max(1, (minutes + 59) / 60);
+        return spot.costOfParking() * billedHours;
     }
 }
