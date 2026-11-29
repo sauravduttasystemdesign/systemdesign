@@ -1,3 +1,4 @@
+## Requirements
 1. Users should be able to register and create an account.
 2. Users should be able to log in to their accounts.
 3. Users should be able to view their own and other users' profiles.
