@@ -36,4 +36,6 @@ DM	-> Send Message, View Conversations
 
 Search ->	Search Users, Search Posts
 
+## Use Case Diagram
+
 ![alt text](image.png)
