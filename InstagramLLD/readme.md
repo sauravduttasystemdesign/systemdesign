@@ -16,3 +16,22 @@
 16. Users should be able to search for other users by username or name.
 17. Users should be able to configure their accounts as Public or Private.
 18. Only approved followers should be able to view posts of private accounts.
+
+## Main Responsibilities
+
+User Management	-> Register, Login
+
+Profile Management -> View Profile, Update Profile, 
+View Followers, View Following
+
+Post Management ->	Create Post, Edit Post, Delete Post, View Post
+
+Feed Management -> View Feed, Refresh Feed
+
+Follow Management -> Follow User, Unfollow User, Accept Follow Request, Reject Follow Request
+
+Post Interactions -> Like Post, Unlike Post, Comment on Post, Delete Comment
+
+DM	-> Send Message, View Conversations
+
+Search ->	Search Users, Search Posts
