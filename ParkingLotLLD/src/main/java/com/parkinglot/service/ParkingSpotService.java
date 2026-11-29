@@ -14,4 +14,8 @@ public interface ParkingSpotService {
     void releaseSpot(ParkingSpot parkingSpot);
 
     Map<ParkingSpotEnum, Integer> getAvailableSpotCounts();
+
+    void registerObserver(ParkingSpotObserver observer);
+
+    void unregisterObserver(ParkingSpotObserver observer);
 }
