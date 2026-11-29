@@ -35,3 +35,5 @@ Post Interactions -> Like Post, Unlike Post, Comment on Post, Delete Comment
 DM	-> Send Message, View Conversations
 
 Search ->	Search Users, Search Posts
+
+![alt text](image.png)
